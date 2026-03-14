@@ -1,0 +1,19 @@
+#line 1 "/home/achim/Documents/Git.fischernet.net/BSB-LAN/BSB_LAN/json/languages.json"
+{
+  "cs": "Čeština",
+  "da": "Dansk",
+  "de": "Deutsch",
+  "el": "Ελληνικά",
+  "en": "English",
+  "es": "Español",
+  "fi": "Suomi",
+  "fr": "France",
+  "hu": "Magyar nyelv",
+  "it": "Italiano",
+  "nl": "Nederlands",
+  "pl": "Język polski",
+  "ru": "Русский",
+  "sl": "Slovenščina",
+  "sv": "Svenska",
+  "tr": "Türkçe"
+}

@@ -1,0 +1,5 @@
+#line 1 "/home/achim/Documents/Git.fischernet.net/BSB-LAN/BSB_LAN/bsb-version.h"
+#define MAJOR "5"
+#define MINOR "0"
+#define PATCH "144"
+#define COMPILETIME "20260312082713"
