@@ -22,7 +22,7 @@ byte UseEEPROM = 0; // Configuration is read from this config file.
                     // Set zero for fallback startup in case EEPROM configuration is broken or you cannot access BSB-LAN anymore.
 byte UseEEPROM = 1; // Configuration will be read from EEPROM. This is the default.
 */
-byte UseEEPROM = 1;
+byte UseEEPROM = 0;
 
 /*
  * Configuration of the network settings
