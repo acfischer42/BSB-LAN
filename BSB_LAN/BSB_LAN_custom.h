@@ -1,10 +1,5 @@
-/* 
- * This code is run at the end of each main loop and utilizes the main loop variables 
- * custom_timer (set each loop to millis()) and custom_timer_compare.
- * This short example prints a "Ping!" message every 60 seconds.
-*/
-
-if (custom_timer > custom_timer_compare+60000) {    // every 60 seconds  
-  custom_timer_compare = millis();
-  printFmtToDebug("%lu Ping!\r\n", millis());
-}
+/*
+ * Publish GPIO32 state via custom parameter 20800 (custom_longs[0]).
+ * Fail-safe semantics: LOW (contact closed) = 0, HIGH (open/fault) = 1.
+ */
+custom_longs[0] = (digitalRead(gpio_mqtt_input_pin) == LOW) ? 0 : 1;

@@ -141,12 +141,12 @@ uint8_t logTelegram = LOGTELEGRAM_OFF;
 // Logging data from parameters
 // Interval and list of parameters can be redefined through /L command during runtime
 // Data will be written to "datalog.txt"
-unsigned long log_interval = 300;  // Logging interval (to SD card, UDP and MQTT broker) in seconds
+unsigned long log_interval = 10;  // Logging interval in seconds
 parameter log_parameters[40] = {
 // parameter, destination (as in dest_address below, -1 means "default (dest_address) address")
-  {8700, -1},                   // Außentemperatur
-  {8743, -1},                  // Vorlauftemperatur
-  {8314, -1},                  // Rücklauftemperatur
+  {20800, -1},
+  {0, -1},
+  {0, -1},
 //  {20000, -1},                 // Spezialparameter: Brenner-Laufzeit Stufe 1
 //  {20001, -1},                 // Spezialparameter: Brenner-Takte Stufe 1
 //  {20002, -1},                 // Spezialparameter: Brenner-Laufzeit Stufe 2
@@ -159,9 +159,9 @@ parameter log_parameters[40] = {
 //  {20500, -1}                  // Spezialparameter 20500-20699: MAX!-Sensoren 1-50
 };
 
-char mqtt_broker_addr[65] = "192.168.178.20:1883";    // MQTT broker. Adjust LoggingMode to activate. Can be IP address or hostname. Optional port can be specified after trailing colon. If omitted, port defaults to 1883.
-char MQTTUsername[65] = "User";                 // Set username for MQTT broker here or set empty string if no username/password is used.
-char MQTTPassword[65] = "Pass";                 // Set password for MQTT broker here or set empty string if no password is used.
+char mqtt_broker_addr[65] = "mqtt.fischernet.net:1883";    // MQTT broker. Adjust LoggingMode to activate. Can be IP address or hostname. Optional port can be specified after trailing colon. If omitted, port defaults to 1883.
+char MQTTUsername[65] = "";                 // Set username for MQTT broker here or set empty string if no username/password is used.
+char MQTTPassword[65] = "";                 // Set password for MQTT broker here or set empty string if no password is used.
 char MQTTTopicPrefix[65] = "BSB-LAN"; 	        // Mandatory: Choose the "topic" for MQTT messages here.
 bool MQTTRefAD = false;                         // Update the MQTT auto-discovery entries in case the broker loses this information.
 
@@ -183,13 +183,13 @@ byte mqtt_unit_set = CF_MQTT_UNIT_LOCALIZED; // Unit localisation option for MQT
 char MQTTDeviceID[32] = "";
 
 // Logging mode: 0 - disabled, 1 - write values to SD card, 2 - write 24h averages to SD card, 4 - send values to MQTT, 8 - send only logged parameter values to MQTT broker, 16 -  send values to UDP. Can be any sum of these values.
-byte LoggingMode = 0; //CF_LOGMODE_SD_CARD | CF_LOGMODE_24AVG | CF_LOGMODE_MQTT | CF_LOGMODE_MQTT_ONLY_LOG_PARAMS | CF_LOGMODE_UDP
+byte LoggingMode = CF_LOGMODE_MQTT | CF_LOGMODE_MQTT_ONLY_LOG_PARAMS; //CF_LOGMODE_SD_CARD | CF_LOGMODE_24AVG | CF_LOGMODE_MQTT | CF_LOGMODE_MQTT_ONLY_LOG_PARAMS | CF_LOGMODE_UDP
 
 // Create 24h averages from these parameters and save data into averages.txt on SD-card.
 parameter avg_parameters[40] = {
 // parameter, destination (as in dest_address below, -1 means "default (dest_address) address")
-  {8700, -1},                         // Außentemperatur
-  {8326, -1}                          // Brenner-Modulation
+  {0, -1},
+  {0, -1}
 };
 
 // In parameters with numerical values, this setting defines the value for a deactivated/inactive status. Defaults to "---", Home Assistant requires "None", other systems might require "0" to function properly.
@@ -264,7 +264,7 @@ bool enable_version_check = false;
 // Enable ESP32 over-the-air updates. 
 // Pro: You don't need to physically connect your PC to the ESP32 in order to update BSB-LAN.
 // Contra: Someone who has access to your network and finds out about BSB-LAN's username and password can install their own software on the ESP32.
-bool enable_ota_update = false;
+bool enable_ota_update = true;
 
 // Reduce clock speed of ESP32 from 240 MHz to 80MHz, saving ca. 20% energy.
 // Works well when connecting via LAN, but since it reduces WiFi range and log file display times when using WiFi, it is disabled by default.
